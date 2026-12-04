@@ -47,12 +47,12 @@ USE P_418_DDL;
 --);
 
 --DROP TABLE Exams;
-CREATE TABLE Exams
-(
-	student			INT			CONSTRAINT FK_Exams_Students	FOREIGN KEY	REFERENCES Students(student_id),	
-	discipline		SMALLINT	CONSTRAINT FK_Exams_Disciplines	FOREIGN KEY REFERENCES Disciplines(discipline_id),
-	teacher			INT			CONSTRAINT FK_Exams_Teachers	FOREIGN KEY REFERENCES Teachers(teacher_id),
-	[date]			date,
-	grade			TINYINT		CONSTRAINT	CK_Exams_Grade	CHECK (grade > 0 AND grade <= 12),
-	PRIMARY KEY(student,teacher,discipline),
-);
+--CREATE TABLE Exams
+--(
+--	student			INT			CONSTRAINT FK_Exams_Students	FOREIGN KEY	REFERENCES Students(student_id),	
+--	discipline		SMALLINT	CONSTRAINT FK_Exams_Disciplines	FOREIGN KEY REFERENCES Disciplines(discipline_id),
+--	teacher			INT			CONSTRAINT FK_Exams_Teachers	FOREIGN KEY REFERENCES Teachers(teacher_id),
+--	[date]			date,
+--	grade			TINYINT		CONSTRAINT	CK_Exams_Grade	CHECK (grade > 0 AND grade <= 12),
+--	PRIMARY KEY(student,teacher,discipline),
+--);
