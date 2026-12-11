@@ -15,17 +15,17 @@ DECLARE @time			AS TIME			= @start_time;
 
 WHILE	@lesson_number	< @number_of_lessons
 BEGIN
-		PRINT (FORMATMESSAGE(N'%i	%s	%s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
-		INSERT Schedule	([group], discipline, teacher, [date], [time],[spent])
-		VALUES			(@group, @discipline, @teacher, @date, @time, 1);
-		SET	@lesson_number	= @lesson_number+1;
-		SET @time			= DATEADD(MINUTE, 95, @time);
+		--PRINT (FORMATMESSAGE(N'%i	%s	%s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
+		
+		EXEC sp_InsertLesson @group, @discipline, @teacher, @date, @time, @lesson_number;
+		EXEC sp_InsertLesson @group, @discipline, @teacher, @date, @time, @lesson_number;
 
 
-		PRINT (FORMATMESSAGE(N'%i	%s	%s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
-		INSERT Schedule	([group], discipline, teacher, [date], [time],[spent])
-		VALUES			(@group, @discipline, @teacher, @date, @time, 1);
-		SET	@lesson_number	= @lesson_number+1;
+		--PRINT (FORMATMESSAGE(N'%i	%s	%s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
+		--INSERT Schedule	([group], discipline, teacher, [date], [time],[spent])
+		--VALUES			(@group, @discipline, @teacher, @date, @time, 1);
+		--SET	@lesson_number	= @lesson_number+1;
+		 
 		SET @date			= DATEADD(DAY, IIF(DATEPART(WEEKDAY, @date)=5, 3, 2), @date);
 		SET @time			= @start_time;
 END

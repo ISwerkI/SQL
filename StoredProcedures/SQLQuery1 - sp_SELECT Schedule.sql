@@ -3,7 +3,7 @@ SET DATEFIRST 1;
 USE P_418_Import;
 GO	--Применить
 
-CREATE PROCEDURE sp_SelectSchedule
+ALTER PROCEDURE sp_SelectSchedule
 AS
 BEGIN
 	SELECT
