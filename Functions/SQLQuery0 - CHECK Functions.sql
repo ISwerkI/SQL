@@ -1,0 +1,6 @@
+SET DATEFIRST 1;
+USE P_418_Import;
+
+PRINT dbo.GetStartDateFor(N'P_418');
+PRINT dbo.GetLastLearningDate(N'P_418');
+PRINT dbo.GetNextLearningDay(N'P_418', DEFAULT);
