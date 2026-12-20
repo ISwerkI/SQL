@@ -1,9 +1,9 @@
---SQLQuery1 - sp_SELECT Schedule.sql
+﻿--SQLQuery1 - sp_SelectSchedule.sql
 SET DATEFIRST 1;
 USE P_418_Import;
 GO	--Применить
 
-ALTER PROCEDURE sp_SelectSchedule
+CREATE PROCEDURE sp_SelectSchedule
 AS
 BEGIN
 	SELECT
@@ -18,5 +18,6 @@ BEGIN
 	WHERE	[group]			=	group_id
 	AND		discipline		=	discipline_id
 	AND		teacher			=	teacher_id
-;
+	;
 END
+
