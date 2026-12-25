@@ -14,7 +14,7 @@ BEGIN
 	IF @date = N'1900-01-01'
 	--BEGIN
 		--PRINT @date;
-		SET @date = IIF --Òåðíàðíûé îïåðàòîð
+		SET @date = IIF --Тернарник
 		(
 			(SELECT MAX([date])	FROM Schedule	WHERE [group]=@group_id) IS NOT NULL,
 			(SELECT MAX([date])	FROM Schedule	WHERE [group]=@group_id),

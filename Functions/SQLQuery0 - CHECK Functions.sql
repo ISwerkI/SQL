@@ -11,4 +11,9 @@ USE P_418_Import;
 
 PRINT dbo.GetNewYearHolidaysStartDate(2023);
 PRINT dbo.GetSummerHolidaysStartDate(2023);
-PRINT dbo.GetEasterDate(2020);
+PRINT dbo.GetEasterDate(2020)
+PRINT '--------------------------------------------------------'
+PRINT dbo.GetHolidaysStartDate(2023,N'Новогодние праздники');
+PRINT dbo.GetHolidaysStartDate(2023,N'23 февраля');
+PRINT dbo.GetHolidaysStartDate(2023,N'8 марта');
+PRINT dbo.GetHolidaysStartDate(2023,N'Летние каникулы');

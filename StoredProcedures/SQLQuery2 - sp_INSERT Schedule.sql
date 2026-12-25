@@ -38,7 +38,7 @@ BEGIN
 	
 	WHILE	@lesson_number < @number_of_lessons
 	BEGIN
-			IF(MONTH(@date) * 100 + DAY(@date) >= 701 AND MONTH(@date) * 100 + DAY(@date) < 901) SET @date = DATEADD(MONTH, 9 - MONTH(@date), @date);
+			
 			--IF(MONTH(@date) * 100 + DAY(@date) >= 1231 AND MONTH(@date) * 100 + DAY(@date) < 14-DATEPART(WEEKDAY,@date)+100) SET @date = DATEADD(DAY,11, @date);
 			--PRINT (FORMATMESSAGE(N'%i	%s	%s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
 			--INSERT Schedule	([group], discipline, teacher, [date], [time],[spent])
